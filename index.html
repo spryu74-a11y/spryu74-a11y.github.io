@@ -72,7 +72,7 @@
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
         <a href="rss.xml">RSS</a>
-        <a class="nav-pack" href="https://luaunotes.gumroad.com/l/roblox-starter-systems-pack-v1" target="_blank" rel="noopener">Starter Pack <span aria-hidden="true">&#8599;</span></a>
+        <a href="store.html">Store</a>
       </nav>
     </div>
   </header>
@@ -85,32 +85,6 @@
       <div class="hero-actions">
         <a class="btn btn-primary" href="#guides">Browse guides</a>
         <a class="btn" href="about.html">About LuauNotes</a>
-      </div>
-    </section>
-
-    <section class="container" aria-labelledby="pack-banner-title">
-      <div class="pack-banner">
-        <div class="pack-banner-copy">
-          <p class="pack-eyebrow">LuauNotes Starter Pack &middot; $5</p>
-          <h2 id="pack-banner-title">Roblox Starter Systems Pack v1.0</h2>
-          <p class="pack-lead">5 Copy-Paste Luau Modules + 16-Page PDF Guide &mdash; the patterns from these guides, packaged as ready-to-drop server scripts for Roblox Studio.</p>
-          <ul class="pack-points">
-            <li>Per-player ProximityPrompt cooldowns</li>
-            <li>Sliding doors &amp; 2-floor elevator</li>
-            <li>Safe DataStore manager with retries &amp; autosave</li>
-            <li>RemoteEvent guard &amp; debounced pickups</li>
-          </ul>
-          <a class="btn btn-pack" href="https://luaunotes.gumroad.com/l/roblox-starter-systems-pack-v1" target="_blank" rel="noopener">Get the Pack <span aria-hidden="true">&rarr;</span></a>
-        </div>
-        <div class="pack-banner-code" aria-hidden="true">
-          <div class="pack-window-bar"><span></span><span></span><span></span><em>03_SafeDataStoreManager.server.luau</em></div>
-          <pre><code>local api = ServerStorage.StarterSystems
-api.AddCoins:Invoke(player, 100)
-
-if api.SpendCoins:Invoke(player, 250) then
-    api.AddItem:Invoke(player, "SpeedPotion", 1)
-end</code></pre>
-        </div>
       </div>
     </section>
 
@@ -179,6 +153,8 @@ end</code></pre>
           </a>
         </article>
       </div>
+
+      <p class="home-store-note">Optional time-saving kits: <a href="store.html">browse ready-to-paste Luau packs in the Store <span aria-hidden="true">→</span></a></p>
     </section>
 
     <section class="container about-strip" aria-label="What you will find on LuauNotes">
@@ -214,6 +190,7 @@ end</code></pre>
         <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
+          <li><a href="store.html">Store</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="privacy.html">Privacy Policy</a></li>
           <li><a href="rss.xml">RSS</a></li>

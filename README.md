@@ -13,10 +13,13 @@ LuauNotes is a plain static blog — HTML, CSS and a small JavaScript file, with
 ```
 index.html                              Home: latest guides, category filter, site intro
 about.html                              Purpose, content principles, accuracy & verification
+store.html                              Store: optional paid kits (Gumroad links)
 contact.html                            Error reports and topic requests (email only)
 privacy.html                            Privacy policy (including future Google AdSense/cookie notice)
 style.css                               Shared styles (responsive, system fonts, code blocks)
 script.js                               Mobile nav, code Copy buttons, category filter
+assets/starter-pack-cover.png           Cover image for the Roblox Starter Systems Pack ($5)
+assets/shop-kit-cover.png               Cover image for the Roblox Shop, Inventory & Tool Save Kit ($7)
 favicon.svg                             Site icon
 robots.txt                              Allow all + sitemap URL
 sitemap.xml                             All public URLs (lastmod 2027-01-01)
