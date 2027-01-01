@@ -4,9 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy — LuauNotes</title>
-  <meta name="description" content="LuauNotes privacy policy: this static site sets no cookies, has no accounts or forms, and explains how hosting logs, email, and future Google AdSense cookies are handled.">
+  <meta name="description" content="LuauNotes privacy policy: how this static site handles data — GitHub Pages logs, email, Google Analytics 4 traffic measurement, and future advertising.">
   <meta name="author" content="LuauNotes">
   <meta name="robots" content="index, follow">
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QSD43N48N1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QSD43N48N1');
+  </script>
   <link rel="canonical" href="https://spryu74-a11y.github.io/privacy.html">
   <meta name="theme-color" content="#2b59ff">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -14,7 +22,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LuauNotes">
   <meta property="og:title" content="Privacy Policy — LuauNotes">
-  <meta property="og:description" content="How LuauNotes handles data: no accounts, no forms, no cookies set by the site itself — plus hosting logs, email, and future advertising cookies.">
+  <meta property="og:description" content="How LuauNotes handles data: no accounts or forms, hosting logs, email, Google Analytics 4 traffic measurement, and future advertising cookies.">
   <meta property="og:url" content="https://spryu74-a11y.github.io/privacy.html">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
@@ -58,7 +66,7 @@
       <header class="page-header">
         <p class="eyebrow">Legal</p>
         <h1>Privacy Policy</h1>
-        <p class="lede">LuauNotes is a plain static website. It has no user accounts, no comment system, no contact forms, and no tracking scripts of its own.</p>
+        <p class="lede">LuauNotes is a plain static website. It has no user accounts, no comment system, no contact forms, and no advertising. It uses Google Analytics 4 only to measure which guides are read.</p>
         <ul class="meta-list">
           <li><strong>Last updated:</strong> January 1, 2027</li>
           <li><strong>Applies to:</strong> https://spryu74-a11y.github.io/ and all pages under it</li>
@@ -68,9 +76,9 @@
       <div class="page-body">
         <h2>1. Summary</h2>
         <ul>
-          <li>LuauNotes does <strong>not</strong> set first-party cookies or use local storage.</li>
-          <li>LuauNotes does <strong>not</strong> require or offer registration, logins, comments, or forms.</li>
-          <li>LuauNotes does <strong>not</strong> run analytics or advertising scripts at this time.</li>
+          <li>LuauNotes does <strong>not</strong> require or offer registration, logins, comments, or forms, and does not use local storage.</li>
+          <li>LuauNotes uses <strong>Google Analytics 4</strong> (a Google service) to measure aggregate traffic. It sets analytics cookies in your browser; see section 5 for details and how to refuse them.</li>
+          <li>LuauNotes does <strong>not</strong> run advertising scripts at this time.</li>
           <li>The only personal data we receive is what you choose to send by email, or technical data collected by our hosting provider as described below.</li>
         </ul>
 
@@ -85,31 +93,50 @@
         <p>If you email us (see the <a href="contact.html">Contact page</a>), we receive your email address, your name or display name if you include it, and the content of your message. We use that information only to read and, where appropriate, respond to your message and to correct the guides you write about. We do not sell it, and we do not share it except where necessary to operate the email service itself (the mail provider) or where required by law. Emails are kept only as long as needed for that purpose.</p>
 
         <h2>4. Cookies</h2>
-        <p>LuauNotes itself does not place cookies on your device and does not use local storage or any similar browser storage. Your browser's settings let you block or delete cookies at any time; the site continues to work normally without them.</p>
+        <p>LuauNotes itself does not place cookies on your device and does not use local storage or any similar browser storage. The only cookies that come from this site are the analytics cookies set by Google Analytics 4, described in the next section. Your browser's settings let you block or delete cookies at any time; the site continues to work normally without them.</p>
 
-        <h2>5. Advertising and analytics (future use)</h2>
-        <p>LuauNotes may introduce <strong>Google AdSense</strong> advertising and/or a privacy-respecting analytics tool in the future to support the cost of running the site. This section explains what would change <em>before</em> any such service is enabled:</p>
+        <h2>5. Google Analytics 4</h2>
+        <p>LuauNotes uses <strong>Google Analytics 4</strong> (GA4), a web analytics service provided by Google LLC, to understand how many people read the site and which guides are useful. The GA4 tracking code (measurement ID starting with <code>G-</code>) runs on every page and sends the following information to Google:</p>
+        <ul>
+          <li>the page you viewed and when, plus how you arrived (for example a search engine or a link from another site) and basic interactions such as clicks on outbound links, scrolling, and downloads;</li>
+          <li>technical details your browser sends, such as device type, browser and operating system, screen size, and language;</li>
+          <li>an approximate location (city or region level) derived from your IP address. Google Analytics 4 does not store or log your IP address.</li>
+        </ul>
+        <p>We use this information only in aggregate to see page views and readership trends. We do not use it to identify individual visitors, and we do not sell it. GA4 stores a client identifier in first-party cookies (named <code>_ga</code> and <code>_ga_&lt;ID&gt;</code>, which last up to two years) and may also read similar identifiers. Google processes this data on its own infrastructure under its own terms.</p>
+        <ul>
+          <li><a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites that use its services</a></li>
+        </ul>
+        <p><strong>How to refuse or block Google Analytics 4.</strong> You can stop GA4 from measuring your visits in any of these ways — the site keeps working normally either way:</p>
+        <ul>
+          <li>Install the official <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics Opt-out Browser Add-on</a>, which stops GA4 from sending data on any site you visit.</li>
+          <li>Block third-party scripts or the <code>googletagmanager.com</code> domain with a browser tracking-protection setting or an ad/tracker blocker.</li>
+          <li>Block or delete cookies for this site in your browser settings. Without cookies, GA4 cannot keep a persistent client identifier across visits.</li>
+          <li>Disable JavaScript. The guides are plain HTML and remain fully readable.</li>
+        </ul>
+
+        <h2>6. Advertising (future use)</h2>
+        <p>LuauNotes may introduce <strong>Google AdSense</strong> advertising in the future to support the cost of running the site. This section explains what would change <em>before</em> any such service is enabled:</p>
         <ul>
           <li><strong>Google AdSense and cookies.</strong> If advertising is enabled, third-party vendors, including Google, may use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visits to this site and/or other sites on the Internet.</li>
           <li><strong>Opting out of personalized advertising.</strong> You can opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" rel="noopener">Google Ads Settings</a>. You can also opt out of some third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info/" rel="noopener">www.aboutads.info</a>.</li>
           <li><strong>Google's own practices.</strong> For more detail about how Google uses information from sites that use its services, see <a href="https://policies.google.com/technologies/ads" rel="noopener">How Google uses cookies in advertising</a> and the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</li>
           <li><strong>Consent.</strong> Where the law requires it — for example in the European Economic Area, the United Kingdom, and Switzerland — a consent prompt will be shown before any advertising cookies are used, and refusing consent will not prevent you from reading the site.</li>
         </ul>
-        <p>When advertising or analytics is enabled, this policy will be updated and the "Last updated" date at the top of this page will be revised.</p>
+        <p>When advertising is enabled, this policy will be updated and the "Last updated" date at the top of this page will be revised.</p>
 
-        <h2>6. External links</h2>
+        <h2>7. External links</h2>
         <p>Guides link to external resources such as the official Roblox Creator Documentation, GitHub, and Google policy pages. Once you follow such a link, you leave LuauNotes, and the external site's own privacy policy applies. LuauNotes is not responsible for the content or privacy practices of other websites.</p>
 
-        <h2>7. Children's privacy</h2>
+        <h2>8. Children's privacy</h2>
         <p>LuauNotes is a technical blog intended for general audiences and is not directed at children under the age of 13 (or the equivalent minimum age in your country). We do not knowingly collect personal information from children. If you believe a child has sent us personal information by email, please contact us so we can delete it.</p>
 
-        <h2>8. Your choices and rights</h2>
-        <p>Because the site collects essentially no personal data, there is little to access, correct, or delete. If you have emailed us and would like us to delete that correspondence, email us and we will do so unless we are required by law to keep it. Depending on where you live, you may also have statutory rights to request access to, correction of, or deletion of personal data — you can use the same email address for such requests.</p>
+        <h2>9. Your choices and rights</h2>
+        <p>Aside from the aggregate analytics described in section 5, the site collects essentially no personal data, so there is little to access, correct, or delete. You can refuse analytics at any time using the methods in section 5. If you have emailed us and would like us to delete that correspondence, email us and we will do so unless we are required by law to keep it. Depending on where you live, you may also have statutory rights to request access to, correction of, or deletion of personal data — you can use the same email address for such requests.</p>
 
-        <h2>9. Changes to this policy</h2>
+        <h2>10. Changes to this policy</h2>
         <p>If this policy changes, the revised version will be posted on this page with a new "Last updated" date. Material changes — such as enabling advertising — will be described in the revision note at the top of the updated text.</p>
 
-        <h2>10. Contact</h2>
+        <h2>11. Contact</h2>
         <p>Privacy questions can be sent to <a class="contact-email" href="mailto:spryu74@gmail.com">spryu74@gmail.com</a>.</p>
       </div>
     </article>
