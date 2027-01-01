@@ -21,6 +21,7 @@ script.js                               Mobile nav, code Copy buttons, category 
 assets/starter-pack-cover.png           Cover image for the Roblox Starter Systems Pack ($5)
 assets/shop-kit-cover.png               Cover image for the Roblox Shop, Inventory & Tool Save Kit ($7)
 assets/movement-kit-cover.png           Cover image for the Roblox Movement & Dash Parkour Kit ($9)
+assets/obby-kit-cover.png               Cover image for the Roblox Pro Obby, Checkpoint & Monetization Kit ($11)
 favicon.svg                             Site icon
 robots.txt                              Allow all + sitemap URL
 sitemap.xml                             All public URLs (lastmod 2027-01-01)
