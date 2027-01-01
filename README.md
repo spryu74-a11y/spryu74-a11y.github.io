@@ -20,6 +20,7 @@ style.css                               Shared styles (responsive, system fonts,
 script.js                               Mobile nav, code Copy buttons, category filter
 assets/starter-pack-cover.png           Cover image for the Roblox Starter Systems Pack ($5)
 assets/shop-kit-cover.png               Cover image for the Roblox Shop, Inventory & Tool Save Kit ($7)
+assets/movement-kit-cover.png           Cover image for the Roblox Movement & Dash Parkour Kit ($9)
 favicon.svg                             Site icon
 robots.txt                              Allow all + sitemap URL
 sitemap.xml                             All public URLs (lastmod 2027-01-01)

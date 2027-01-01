@@ -1373,9 +1373,16 @@ a:hover {
 
 .store-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   align-items: stretch;
+}
+
+/* An odd last pack (e.g. the 3rd of 3) centres on its own row at the same card width */
+.store-grid > .product-card:nth-child(3):last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 12px);
 }
 
 .product-card {
@@ -1485,6 +1492,18 @@ a:hover {
   color: var(--muted);
   font-size: 0.92rem;
   line-height: 1.65;
+}
+
+@media (max-width: 760px) {
+  .store-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .store-grid > .product-card:nth-child(3):last-child {
+    grid-column: auto;
+    justify-self: stretch;
+    width: 100%;
+  }
 }
 
 @media (max-width: 560px) {
