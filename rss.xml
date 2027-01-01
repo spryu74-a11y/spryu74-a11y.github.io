@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>LuauNotes — Practical Roblox Luau Scripting Guides</title>
+    <link>https://spryu74-a11y.github.io/</link>
+    <atom:link href="https://spryu74-a11y.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>Practical Roblox Luau scripting guides and copy-paste patterns. Complete scripts, common pitfalls, and test checklists.</description>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Roblox ProximityPrompt Tutorial: Interactive Doors, NPCs &amp; Hold-to-Interact</title>
+      <link>https://spryu74-a11y.github.io/posts/proximityprompt-guide.html</link>
+      <guid isPermaLink="true">https://spryu74-a11y.github.io/posts/proximityprompt-guide.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Interaction</category>
+      <description>Build an interactive hinged door, a hold-to-hack security door, and an NPC dialogue prompt with ProximityPrompt in Luau. Includes server and client scripts, common pitfalls, and a test checklist.</description>
+    </item>
+    <item>
+      <title>Roblox TweenService Tutorial: Smooth Sliding Doors &amp; Elevators in Luau</title>
+      <link>https://spryu74-a11y.github.io/posts/tweenservice-door-elevator.html</link>
+      <guid isPermaLink="true">https://spryu74-a11y.github.io/posts/tweenservice-door-elevator.html</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Motion</category>
+      <description>Learn TweenService and TweenInfo by building an automatic sliding door and a two-floor elevator in Luau, with easing guides, common pitfalls, and a test checklist.</description>
+    </item>
+    <item>
+      <title>Roblox DataStoreService Guide: Safely Save Coins &amp; Inventory with pcall</title>
+      <link>https://spryu74-a11y.github.io/posts/datastoreservice-save-player-data.html</link>
+      <guid isPermaLink="true">https://spryu74-a11y.github.io/posts/datastoreservice-save-player-data.html</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Data</category>
+      <description>A complete server script that loads and saves Coins, Gems, and Inventory with GetAsync, SetAsync, pcall retries, autosave, PlayerRemoving, and BindToClose — plus pitfalls and a test checklist.</description>
+    </item>
+  </channel>
+</rss>

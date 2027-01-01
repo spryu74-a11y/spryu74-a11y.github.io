@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LuauNotes — Practical Roblox Luau Scripting Guides &amp; Copy-Paste Patterns</title>
+  <meta name="description" content="LuauNotes publishes practical Roblox Luau scripting guides with complete copy-paste scripts, common pitfalls, and test checklists — ProximityPrompt, TweenService, DataStoreService, and more.">
+  <meta name="author" content="LuauNotes">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://spryu74-a11y.github.io/">
+  <meta name="theme-color" content="#2b59ff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LuauNotes">
+  <meta property="og:title" content="LuauNotes — Practical Roblox Luau Scripting Guides">
+  <meta property="og:description" content="Practical Roblox Luau scripting guides and copy-paste patterns. Complete scripts, common pitfalls, and test checklists for Roblox developers.">
+  <meta property="og:url" content="https://spryu74-a11y.github.io/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="LuauNotes — Practical Roblox Luau Scripting Guides">
+  <meta name="twitter:description" content="Practical Roblox Luau scripting guides and copy-paste patterns.">
+
+  <link rel="alternate" type="application/rss+xml" title="LuauNotes RSS feed" href="rss.xml">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="script.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "LuauNotes",
+    "alternateName": "LuauNotes — Practical Roblox Luau Scripting Guides",
+    "url": "https://spryu74-a11y.github.io/",
+    "description": "Practical Roblox Luau scripting guides and copy-paste patterns with complete scripts, common pitfalls, and test checklists.",
+    "inLanguage": "en"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="LuauNotes home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#2b59ff"/>
+          <path d="M8.5 10.5 14 16l-5.5 5.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16.5 21.5h7" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Luau<span>Notes</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="rss.xml">RSS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container hero" aria-labelledby="site-title">
+      <p class="eyebrow">Roblox Luau · Practical guides</p>
+      <h1 id="site-title">LuauNotes</h1>
+      <p class="lede">Practical Roblox Luau scripting guides and copy-paste patterns. Every tutorial ships a complete, working script, a list of common pitfalls, and a test checklist you can run in Studio in a few minutes.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#guides">Browse guides</a>
+        <a class="btn" href="about.html">About LuauNotes</a>
+      </div>
+    </section>
+
+    <section class="container section" id="guides" aria-labelledby="guides-title">
+      <div class="section-head">
+        <h2 id="guides-title">Latest guides</h2>
+        <p class="section-note" id="filter-status" aria-live="polite">Showing all 3 guides</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter guides by category">
+        <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="interaction" aria-pressed="false">Interaction</button>
+        <button class="filter-btn" type="button" data-filter="motion" aria-pressed="false">Motion &amp; Tweening</button>
+        <button class="filter-btn" type="button" data-filter="data" aria-pressed="false">Data &amp; Saving</button>
+      </div>
+
+      <div class="post-grid" id="post-grid">
+        <article class="post-card" data-category="interaction">
+          <a class="post-card-link" href="posts/proximityprompt-guide.html">
+            <div class="post-card-top">
+              <span class="badge badge-interaction">Interaction</span>
+              <time datetime="2026-12-31">Dec 31, 2026</time>
+            </div>
+            <h3>Roblox ProximityPrompt Tutorial: Interactive Doors, NPCs &amp; Hold-to-Interact</h3>
+            <p>Build a hinged door, a hold-to-hack security door, and an NPC dialogue prompt with ProximityPrompt — plus the server/client rules that keep them bug-free.</p>
+            <div class="post-card-meta">
+              <span>14 min read</span>
+              <span aria-hidden="true">·</span>
+              <span>Beginner–Intermediate</span>
+            </div>
+            <span class="read-more">Read guide <span aria-hidden="true">→</span></span>
+          </a>
+        </article>
+
+        <article class="post-card" data-category="motion">
+          <a class="post-card-link" href="posts/tweenservice-door-elevator.html">
+            <div class="post-card-top">
+              <span class="badge badge-motion">Motion &amp; Tweening</span>
+              <time datetime="2026-12-30">Dec 30, 2026</time>
+            </div>
+            <h3>Roblox TweenService Tutorial: Smooth Sliding Doors &amp; Elevators in Luau</h3>
+            <p>Learn TweenService and TweenInfo by building an automatic sliding door that detects players and a two-floor elevator that moves at a constant, tuned speed.</p>
+            <div class="post-card-meta">
+              <span>11 min read</span>
+              <span aria-hidden="true">·</span>
+              <span>Beginner–Intermediate</span>
+            </div>
+            <span class="read-more">Read guide <span aria-hidden="true">→</span></span>
+          </a>
+        </article>
+
+        <article class="post-card" data-category="data">
+          <a class="post-card-link" href="posts/datastoreservice-save-player-data.html">
+            <div class="post-card-top">
+              <span class="badge badge-data">Data &amp; Saving</span>
+              <time datetime="2026-12-29">Dec 29, 2026</time>
+            </div>
+            <h3>Roblox DataStoreService Guide: Safely Save Coins &amp; Inventory with pcall</h3>
+            <p>A complete server script for loading and saving Coins, Gems, and Inventory — with pcall retries, autosave, PlayerRemoving, and BindToClose handled properly.</p>
+            <div class="post-card-meta">
+              <span>14 min read</span>
+              <span aria-hidden="true">·</span>
+              <span>Intermediate</span>
+            </div>
+            <span class="read-more">Read guide <span aria-hidden="true">→</span></span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="container about-strip" aria-label="What you will find on LuauNotes">
+      <div class="feature">
+        <h3>Copy-paste scripts</h3>
+        <p>Every guide contains complete Luau scripts with a one-click Copy button — no partial snippets that leave you guessing where the rest of the code lives.</p>
+      </div>
+      <div class="feature">
+        <h3>Common pitfalls</h3>
+        <p>Each tutorial ends with the mistakes that actually break things in Roblox — client/server mix-ups, missing <code>pcall</code>, unanchored parts, and more.</p>
+      </div>
+      <div class="feature">
+        <h3>Test checklists</h3>
+        <p>Know exactly what to try in Studio before you publish: what to click, what should happen, and what a healthy Output window looks like.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="LuauNotes home">
+            <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#2b59ff"/>
+              <path d="M8.5 10.5 14 16l-5.5 5.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16.5 21.5h7" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">Luau<span>Notes</span></span>
+          </a>
+          <p>Practical Roblox Luau scripting guides and copy-paste patterns, written for developers who want to ship working features today.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="rss.xml">RSS</a></li>
+          <li><a href="sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+      <p class="footer-legal">© 2027 LuauNotes. LuauNotes is an independent, fan-made educational resource and is not affiliated with, endorsed by, or sponsored by Roblox Corporation. Roblox, Roblox Studio, and Luau are trademarks or registered trademarks of Roblox Corporation.</p>
+    </div>
+  </footer>
+</body>
+</html>

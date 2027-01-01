@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roblox DataStoreService Guide: Safely Save Coins &amp; Inventory with pcall — LuauNotes</title>
+  <meta name="description" content="A complete Roblox DataStoreService tutorial for saving Coins, Gems, and Inventory in Luau: GetAsync and SetAsync wrapped in pcall with retries, autosave, PlayerRemoving, BindToClose, UpdateAsync, common pitfalls, and a test checklist.">
+  <meta name="author" content="LuauNotes">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://spryu74-a11y.github.io/posts/datastoreservice-save-player-data.html">
+  <meta name="theme-color" content="#2b59ff">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LuauNotes">
+  <meta property="og:title" content="Roblox DataStoreService Guide: Safely Save Coins &amp; Inventory with pcall">
+  <meta property="og:description" content="A complete server script that loads and saves Coins, Gems, and Inventory with GetAsync, SetAsync, pcall retries, autosave, PlayerRemoving, and BindToClose.">
+  <meta property="og:url" content="https://spryu74-a11y.github.io/posts/datastoreservice-save-player-data.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-29">
+  <meta property="article:modified_time" content="2027-01-01">
+  <meta property="article:section" content="Data &amp; Saving">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Roblox DataStoreService Guide: Safely Save Coins &amp; Inventory with pcall">
+  <meta name="twitter:description" content="Save Coins, Gems, and Inventory safely in Roblox with pcall, retries, autosave, and BindToClose.">
+
+  <link rel="alternate" type="application/rss+xml" title="LuauNotes RSS feed" href="../rss.xml">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../script.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Roblox DataStoreService Guide: Safely Save Coins & Inventory with pcall",
+    "description": "A complete Roblox DataStoreService tutorial for saving Coins, Gems, and Inventory in Luau: GetAsync and SetAsync wrapped in pcall with retries, autosave, PlayerRemoving, BindToClose, UpdateAsync, common pitfalls, and a test checklist.",
+    "datePublished": "2026-12-29",
+    "dateModified": "2027-01-01",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Organization",
+      "name": "LuauNotes",
+      "url": "https://spryu74-a11y.github.io/about.html"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "LuauNotes",
+      "url": "https://spryu74-a11y.github.io/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://spryu74-a11y.github.io/posts/datastoreservice-save-player-data.html"
+    },
+    "articleSection": "Data & Saving",
+    "keywords": "Roblox DataStoreService, pcall, GetAsync, SetAsync, BindToClose, Roblox save data script, Roblox Luau tutorial"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="LuauNotes home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#2b59ff"/>
+          <path d="M8.5 10.5 14 16l-5.5 5.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16.5 21.5h7" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Luau<span>Notes</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../rss.xml">RSS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <article class="post">
+      <header class="post-header">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#guides">Data &amp; Saving</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">DataStoreService</span>
+        </nav>
+
+        <div class="post-badges">
+          <span class="badge badge-data">Data &amp; Saving</span>
+          <span class="level">Intermediate</span>
+        </div>
+
+        <h1>Roblox DataStoreService Guide: Safely Save Coins &amp; Inventory with pcall</h1>
+        <p class="post-subtitle">DataStores are network calls that fail, throttle, and run while the server is shutting down. This guide walks through one complete server script that loads and saves Coins, Gems, and an inventory — with <code>pcall</code> retries, autosave, <code>PlayerRemoving</code>, and <code>BindToClose</code> all handled properly.</p>
+        <p class="post-meta">By <strong>LuauNotes</strong> · <time datetime="2026-12-29">December 29, 2026</time> · 14 min read</p>
+      </header>
+
+      <nav class="toc" aria-label="Table of contents">
+        <p class="toc-title">On this page</p>
+        <ol>
+          <li><a href="#how-datastores-work">How DataStores work</a></li>
+          <li><a href="#setup">Setup: publish and enable Studio access</a></li>
+          <li><a href="#data-model">The data model</a></li>
+          <li><a href="#full-script">The complete server script</a></li>
+          <li><a href="#walkthrough">How the script works</a></li>
+          <li><a href="#game-hooks">Giving coins and items</a></li>
+          <li><a href="#updateasync">UpdateAsync: safe cross-server updates</a></li>
+          <li><a href="#pitfalls">Common pitfalls</a></li>
+          <li><a href="#checklist">Test checklist</a></li>
+        </ol>
+      </nav>
+
+      <div class="post-body">
+        <h2 id="how-datastores-work">How DataStores work</h2>
+        <p>A DataStore is a persistent key-value store for your experience. Values you write are stored by Roblox and can be read later from any server of the same experience — that is how coins, inventories, and unlocks survive between sessions.</p>
+        <ul>
+          <li><strong>Server only.</strong> <code>DataStoreService</code> works only in server-side code. A <code>LocalScript</code> that calls <code>GetDataStore()</code> raises an error, which is good: data changes should never be driven by the client.</li>
+          <li><strong>Keys are strings.</strong> A datastore is like one big dictionary: a <em>key</em> (up to 50 characters) maps to a <em>value</em>. The datastore's own name is also limited to 50 characters, and a single value can be up to 4 MB once serialized.</li>
+          <li><strong>Values are plain data.</strong> Numbers, strings, booleans, and tables of those. Instances, functions, and mixed or unusual table keys are not safe to store.</li>
+          <li><strong>Every call is a network request.</strong> Reads (<code>GetAsync</code>, <code>UpdateAsync</code>) and writes (<code>SetAsync</code>, <code>UpdateAsync</code>, <code>IncrementAsync</code>, <code>RemoveAsync</code>) can fail because of throttling, timeouts, or server errors. That is why every call in this guide is wrapped in <code>pcall</code>.</li>
+          <li><strong>Requests are rate-limited.</strong> Standard reads and writes each get a per-server budget of <code>60 + 40 × number of players</code> requests per minute, with a queue of 30 pending requests per request type. Requests beyond that are dropped with throttling errors. Saving once every couple of minutes and when a player leaves stays comfortably inside the budget.</li>
+        </ul>
+
+        <h2 id="setup">Setup: publish and enable Studio access</h2>
+        <ol>
+          <li><strong>Publish the experience.</strong> DataStores do not work in a place that has never been published to Roblox.</li>
+          <li><strong>Enable API access in Studio.</strong> In Studio, open <em>File &rarr; Experience Settings</em> (older versions: <em>Game Settings</em>), go to <em>Security</em>, turn on <strong>Enable Studio Access to API Services</strong>, and click <em>Save</em>. Without this, every DataStore call in Studio fails with error <code>403</code> (<code>StudioAccessToApisNotAllowed</code>).</li>
+        </ol>
+
+        <div class="callout callout-warning">
+          <p><strong>Studio uses the same data stores as live players.</strong> While developing, test on a separate test place, or rename the datastore in the script (<code>PlayerData_v1</code> &rarr; <code>PlayerData_test</code>) so your experiments never touch real player data. Renaming the datastore is also the easiest way to start over with empty test data.</p>
+        </div>
+
+        <p>Then insert a <strong>Script</strong> into <code>ServerScriptService</code> and name it <code>PlayerDataServer</code>. Everything in this guide lives in that one script.</p>
+
+        <h2 id="data-model">The data model</h2>
+        <p>Every player gets one table stored under one key:</p>
+
+        <div class="code-block">
+          <div class="code-head"><span class="code-lang">Luau — What gets stored per player</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>-- Key:   "Player_" .. player.UserId        (stable forever, unlike a username)
+-- Value: one table per player
+{
+	coins = 0,
+	gems = 0,
+	inventory = {
+		Wood = 3,
+		IronOre = 1,
+	},
+}</code></pre>
+        </div>
+
+        <ul>
+          <li><strong>Key by <code>UserId</code>, not by name.</strong> Usernames can change; <code>UserId</code> never does. <code>"Player_" .. player.UserId</code> is also well within the 50-character key limit.</li>
+          <li><strong>Keep the version suffix.</strong> The datastore is named <code>PlayerData_v1</code>. If you ever change the data shape dramatically, a new datastore name (<code>PlayerData_v2</code>) lets you start clean and migrate old data on purpose.</li>
+          <li><strong>Inventory is a dictionary of counts</strong> (<code>{ [itemName] = count }</code>), which is small, easy to serialize, and never has the &ldquo;holes in an array&rdquo; problem that numeric lists do.</li>
+        </ul>
+
+        <h2 id="full-script">The complete server script</h2>
+        <p>Paste this into <code>ServerScriptService &rarr; PlayerDataServer</code>. It loads on join, shows Coins in the player list, autosaves every two minutes, saves on leave, and saves everyone when the server shuts down.</p>
+
+        <div class="code-block">
+          <div class="code-head"><span class="code-lang">Luau — Server Script in ServerScriptService</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>--[[
+	PlayerDataServer — Server Script in ServerScriptService
+
+	Loads and saves Coins, Gems, and Inventory for every player.
+	Every DataStore call is wrapped in pcall() and retried with backoff.
+]]
+
+local DataStoreService = game:GetService("DataStoreService")
+local Players = game:GetService("Players")
+
+-- Bump the version suffix ("_v1" -> "_v2") if you ever change the shape of the data.
+local playerStore = DataStoreService:GetDataStore("PlayerData_v1")
+
+local AUTOSAVE_INTERVAL = 120 -- seconds
+local MAX_ATTEMPTS = 4
+
+local DEFAULT_DATA = {
+	coins = 0,
+	gems = 0,
+	inventory = {}, -- { [itemName: string] = count: number }
+}
+
+-- sessions[player] = { data = table, saving = boolean, canSave = boolean }
+local sessions = {}
+
+-- Deep-copy a table so no two players ever share the same nested table.
+local function deepCopy(original)
+	local copy = {}
+	for key, value in pairs(original) do
+		if type(value) == "table" then
+			copy[key] = deepCopy(value)
+		else
+			copy[key] = value
+		end
+	end
+	return copy
+end
+
+-- Fill in fields missing from older saves, or fields with the wrong type.
+local function reconcile(loaded, template)
+	if type(loaded) ~= "table" then
+		return deepCopy(template)
+	end
+
+	for key, defaultValue in pairs(template) do
+		local value = loaded[key]
+		if value == nil or type(value) ~= type(defaultValue) then
+			loaded[key] = if type(defaultValue) == "table" then deepCopy(defaultValue) else defaultValue
+		elseif type(defaultValue) == "table" then
+			loaded[key] = reconcile(value, defaultValue)
+		end
+	end
+
+	return loaded
+end
+
+-- Run a DataStore call inside pcall() and retry with exponential backoff.
+local function withRetries(callback)
+	local attempt = 0
+	while attempt &lt; MAX_ATTEMPTS do
+		attempt += 1
+
+		local ok, result = pcall(callback)
+		if ok then
+			return true, result
+		end
+
+		warn(string.format("[PlayerData] attempt %d/%d failed: %s", attempt, MAX_ATTEMPTS, tostring(result)))
+		if attempt &lt; MAX_ATTEMPTS then
+			task.wait(0.5 * 2 ^ attempt) -- 1s, 2s, 4s
+		end
+	end
+
+	return false, nil
+end
+
+-- Create (or refresh) the Coins value shown in the player list.
+local function pushLeaderstats(player, data)
+	local leaderstats = player:FindFirstChild("leaderstats")
+	if not leaderstats then
+		leaderstats = Instance.new("Folder")
+		leaderstats.Name = "leaderstats"
+		leaderstats.Parent = player
+	end
+
+	local coins = leaderstats:FindFirstChild("Coins")
+	if not coins then
+		coins = Instance.new("IntValue")
+		coins.Name = "Coins"
+		coins.Parent = leaderstats
+	end
+
+	coins.Value = data.coins
+end
+
+-- Save one player's data. Returns true on success.
+local function savePlayer(player)
+	local session = sessions[player]
+	if not session or not session.canSave then
+		return false
+	end
+
+	-- Never let two saves for the same player overlap.
+	while session.saving do
+		task.wait(0.1)
+	end
+
+	session.saving = true
+	local key = "Player_" .. player.UserId
+	local snapshot = deepCopy(session.data)
+	local ok = withRetries(function()
+		playerStore:SetAsync(key, snapshot)
+	end)
+	session.saving = false
+
+	if not ok then
+		warn("[PlayerData] Could not save data for " .. player.Name)
+	end
+	return ok
+end
+
+local function onPlayerAdded(player)
+	local session = { data = deepCopy(DEFAULT_DATA), saving = false, canSave = false }
+	sessions[player] = session
+
+	local key = "Player_" .. player.UserId
+	local ok, loaded = withRetries(function()
+		return playerStore:GetAsync(key)
+	end)
+
+	-- The player may have left while their data was loading.
+	if not player.Parent then
+		sessions[player] = nil
+		return
+	end
+
+	if not ok then
+		-- Loading failed even after every retry. Never overwrite real data with
+		-- defaults: ask the player to rejoin instead.
+		sessions[player] = nil
+		player:Kick("Your data could not be loaded right now. Please rejoin in a moment.")
+		return
+	end
+
+	session.data = reconcile(loaded, DEFAULT_DATA)
+	session.canSave = true
+	pushLeaderstats(player, session.data)
+	print(string.format("[PlayerData] Loaded %s (coins = %d)", player.Name, session.data.coins))
+end
+
+-- Game code API -------------------------------------------------------------
+
+-- Call addCoins(player, 25) from anywhere in this script to reward a player.
+local function addCoins(player, amount)
+	local session = sessions[player]
+	if not session or not session.canSave then
+		return false
+	end
+
+	session.data.coins = math.max(0, session.data.coins + amount)
+
+	local leaderstats = player:FindFirstChild("leaderstats")
+	local coins = leaderstats and leaderstats:FindFirstChild("Coins")
+	if coins then
+		coins.Value = session.data.coins
+	end
+	return true
+end
+
+-- Call addItem(player, "Wood", 1) to add to the player's inventory.
+local function addItem(player, itemName, count)
+	local session = sessions[player]
+	if not session or not session.canSave then
+		return false
+	end
+
+	local inventory = session.data.inventory
+	inventory[itemName] = (inventory[itemName] or 0) + (count or 1)
+	return true
+end
+
+-- Save and clean up when a player leaves ---------------------------------------
+
+Players.PlayerRemoving:Connect(function(player)
+	local session = sessions[player]
+	if not session then
+		return
+	end
+	if session.canSave then
+		savePlayer(player)
+	end
+	sessions[player] = nil
+end)
+
+-- Save everyone when the server shuts down. Roblox allows about 30 seconds here.
+game:BindToClose(function()
+	local remaining = 0
+	for player, session in pairs(sessions) do
+		if session.canSave then
+			remaining += 1
+			local playerToSave = player
+			task.spawn(function()
+				savePlayer(playerToSave)
+				remaining -= 1
+			end)
+		end
+	end
+
+	local waited = 0
+	while remaining &gt; 0 and waited &lt; 25 do
+		task.wait(0.5)
+		waited += 0.5
+	end
+end)
+
+-- Autosave everyone still in the server every couple of minutes.
+task.spawn(function()
+	while true do
+		task.wait(AUTOSAVE_INTERVAL)
+		for player, session in pairs(sessions) do
+			if session.canSave then
+				task.spawn(savePlayer, player)
+			end
+		end
+	end
+end)
+
+-- Load players who joined before this script finished starting, then listen.
+for _, player in ipairs(Players:GetPlayers()) do
+	task.spawn(onPlayerAdded, player)
+end
+Players.PlayerAdded:Connect(onPlayerAdded)</code></pre>
+        </div>
+
+        <h2 id="walkthrough">How the script works</h2>
+
+        <h3>The <code>sessions</code> table is the server's source of truth</h3>
+        <p>While a player is in the server, their data lives in memory in <code>sessions[player]</code>. The DataStore is only touched when loading, autosaving, and leaving. Two flags protect that data:</p>
+        <ul>
+          <li><code>canSave</code> starts as <code>false</code> and only becomes <code>true</code> after a successful load. Nothing — not the autosave, not <code>PlayerRemoving</code>, not <code>BindToClose</code> — can write defaults over a player's real save before their data has actually loaded.</li>
+          <li><code>saving</code> stops two saves for the same player from running at the same time (for example, an autosave firing while the player leaves). The second caller waits until the first finishes.</li>
+        </ul>
+
+        <h3><code>deepCopy</code> and <code>reconcile</code></h3>
+        <ul>
+          <li><code>DEFAULT_DATA.inventory</code> is a nested table. Assigning <code>DEFAULT_DATA</code> directly to a player would give every player the <em>same</em> inventory table, so <code>deepCopy</code> makes a fresh copy for each session and for every save snapshot.</li>
+          <li><code>reconcile</code> merges what was loaded with the current template. A new player (<code>GetAsync</code> returns <code>nil</code>) gets the defaults; an old save missing a newly added field gets that field added; a field with the wrong type is reset to its default. Without it, adding <code>gems = 0</code> later would crash every existing player's session with <code>attempt to index nil</code>.</li>
+        </ul>
+
+        <h3><code>withRetries</code>: <code>pcall</code> plus backoff</h3>
+        <p>Every DataStore call goes through <code>withRetries</code>. <code>pcall</code> catches the failure so a throttled request never breaks the script, and the loop retries up to four times, waiting 1, 2, then 4 seconds between attempts. Each failure is logged with <code>warn</code>, so you can see it in the Output window and in server logs. When all attempts fail, the function returns <code>false</code> and the caller decides what to do:</p>
+        <ul>
+          <li><strong>On load:</strong> the player is kicked with a clear message instead of being allowed to play with default data that would later overwrite their real save.</li>
+          <li><strong>On save:</strong> a warning is logged. The session stays alive with <code>canSave</code> still true, so the next autosave or the final save on leave tries again.</li>
+        </ul>
+
+        <h3>Loading: <code>PlayerAdded</code> and <code>GetAsync</code></h3>
+        <ul>
+          <li><code>GetAsync(key)</code> returns the stored value, or <code>nil</code> for a first-time player — which <code>reconcile</code> turns into a copy of <code>DEFAULT_DATA</code>.</li>
+          <li>After the load finishes, the script checks <code>player.Parent</code>: if the player left while the request was in flight, the session is discarded quietly.</li>
+          <li><code>pushLeaderstats</code> creates the <code>leaderstats</code> folder and a <code>Coins</code> <code>IntValue</code>. Roblox shows that in the player list automatically, and because it is created on the server, every client sees the real value.</li>
+        </ul>
+
+        <h3>Saving: <code>SetAsync</code> with a snapshot</h3>
+        <p><code>savePlayer</code> deep-copies the session data first and sends that snapshot to <code>SetAsync</code>. Copying keeps the write consistent even if game code changes the session table while the network request is still pending (for example, a player earns coins during the 200 ms the save takes).</p>
+
+        <h3>Three moments when data is saved</h3>
+        <ol>
+          <li><strong><code>PlayerRemoving</code>:</strong> the normal exit path. The player's final state is saved and the session is removed from the table.</li>
+          <li><strong><code>game:BindToClose</code>:</strong> when the whole server shuts down, <code>PlayerRemoving</code> is not guaranteed to fire for everyone, so <code>BindToClose</code> saves every loaded session. Roblox gives these callbacks about 30 seconds; this script starts all saves in parallel and waits up to 25 seconds for them to finish before returning.</li>
+          <li><strong>Autosave loop:</strong> every 120 seconds, every loaded session is saved in a separate thread. If the server crashes, at most two minutes of progress is lost.</li>
+        </ol>
+
+        <h2 id="game-hooks">Giving coins and items</h2>
+        <p>Inside the same script, game code changes data through <code>addCoins</code> and <code>addItem</code>. They update the in-memory session and the player list immediately; the next save persists the change. Here is a small, testable example — put a Part named <code>CoinPickup</code> in Workspace and add this at the bottom of the script:</p>
+
+        <div class="code-block">
+          <div class="code-head"><span class="code-lang">Luau — Add to the bottom of PlayerDataServer</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>-- Test reward: touching the Part named "CoinPickup" gives 25 coins.
+local coinPickup = workspace:WaitForChild("CoinPickup")
+local pickupCooldown = {}
+
+coinPickup.Touched:Connect(function(hit)
+	local player = Players:GetPlayerFromCharacter(hit.Parent)
+	if not player or pickupCooldown[player] then
+		return
+	end
+
+	pickupCooldown[player] = true
+	addCoins(player, 25)
+	print(player.Name .. " picked up 25 coins")
+
+	task.wait(2) -- seconds before this player can score the pickup again
+	pickupCooldown[player] = nil
+end)</code></pre>
+        </div>
+
+        <p><code>Touched</code> fires many times per second while a character stands on a part, so the per-player cooldown is what stops the pickup from paying out dozens of times. In a real game the reward would come from your own server logic — finishing a round, opening a chest, completing a quest — and call the same two functions. <strong>Never add coins from a LocalScript or from an unvalidated <code>RemoteEvent</code>:</strong> the client is under the player's control.</p>
+
+        <h2 id="updateasync">UpdateAsync: safe updates across servers</h2>
+        <p><code>SetAsync</code> overwrites a key with whatever you give it. That is fine for one player's own save, because while they are in the server only that server writes their key. It is <em>not</em> safe for a value that several servers change at the same time — a global event counter, limited-item stock, or a trade between two players. Two servers can read the same old value, both add one, and both write back; one increment is lost.</p>
+        <p><code>UpdateAsync(key, callback)</code> solves that: it reads the latest saved value, passes it to your callback, and writes whatever the callback returns. If the key changed between the read and the write, Roblox retries the operation for you. Returning <code>nil</code> from the callback cancels the write. The callback must not yield — no <code>task.wait</code> inside it — and the call counts against both the read and the write budget.</p>
+
+        <div class="code-block">
+          <div class="code-head"><span class="code-lang">Luau — Add to the same script</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>-- Safely add to a value that can be changed from any server at the same time.
+local function addToSharedCounter(store, key, amount)
+	local ok, newValue = withRetries(function()
+		return store:UpdateAsync(key, function(currentValue)
+			-- Must not yield: no task.wait() inside this function.
+			return (currentValue or 0) + amount
+		end)
+	end)
+
+	if ok then
+		return newValue
+	end
+	return nil
+end
+
+-- Example: one global counter across every server
+local total = addToSharedCounter(playerStore, "GlobalGiftCount", 1)
+if total then
+	print("Global gift count is now " .. total)
+end</code></pre>
+        </div>
+
+        <div class="callout callout-note">
+          <p><strong>One more reason to prefer <code>UpdateAsync</code> for shared keys:</strong> a failed write does not always mean the write did not happen. The server may lose the response after the backend already stored the value. Operations that read-modify-write the latest value (or that are idempotent) are far easier to reason about after a failure.</p>
+        </div>
+
+        <h2 id="pitfalls">Common pitfalls</h2>
+        <ul>
+          <li><strong>Calling DataStoreService from a LocalScript.</strong> It is server-only and errors on the client. All saving and loading belongs in server scripts.</li>
+          <li><strong>Forgetting Studio API access.</strong> In Studio, every call fails with error <code>403 StudioAccessToApisNotAllowed</code> until <em>Enable Studio Access to API Services</em> is turned on for the published place.</li>
+          <li><strong>Not wrapping calls in <code>pcall</code>.</strong> One throttled or failed request ends the script and the player plays without data. Common failures: <code>301</code>/<code>302</code>/<code>304</code> (request dropped because the 30-request throttle queue is full), <code>502</code> (request rejected), <code>503</code>/<code>504</code> (internal/timeout), <code>401</code>/<code>402</code> (request made while the server is shutting down).</li>
+          <li><strong>Saving on every coin change.</strong> Each save is a write request. Respect the budget (<code>60 + 40 × players</code> writes per minute per server for standard datastores): save periodically and when the player leaves.</li>
+          <li><strong>Using <code>SetAsync</code> for values shared across servers.</strong> Concurrent writes overwrite each other. Use <code>UpdateAsync</code> (or <code>IncrementAsync</code> for a simple counter).</li>
+          <li><strong>Relying on <code>PlayerRemoving</code> alone.</strong> When a server shuts down, <code>PlayerRemoving</code> is not guaranteed to fire for everyone — add <code>BindToClose</code>, and make the callback actually wait for the saves to finish before it returns.</li>
+          <li><strong>Using the player's name as the key.</strong> Usernames can change. Use <code>UserId</code>.</li>
+          <li><strong>Saving defaults after a failed load.</strong> If <code>GetAsync</code> fails and the script carries on with default data, the next save overwrites the player's real progress. Kick or block saving until a load succeeds.</li>
+          <li><strong>Storing things that cannot be serialized.</strong> No instances, functions, or mixed-key tables. Keep values as plain numbers, strings, booleans, and string-keyed tables of numbers — and avoid arrays with gaps.</li>
+          <li><strong>Testing against live data.</strong> Studio with API access on reads and writes the same datastores as real players. Use a separate test place or rename the datastore while developing.</li>
+          <li><strong>Yielding inside an <code>UpdateAsync</code> callback.</strong> The callback cannot run <code>task.wait</code> or any other yielding call; doing so raises an error.</li>
+          <li><strong>Ignoring the size limits.</strong> Key names and the datastore name are capped at 50 characters, and one value at 4 MB serialized. Store item ids and counts, not whole item descriptions.</li>
+        </ul>
+
+        <h2 id="checklist">Test checklist</h2>
+        <ul class="checklist">
+          <li>The place is published and <em>Enable Studio Access to API Services</em> is on for your test place (or the datastore was renamed for testing).</li>
+          <li>Press Play: Output shows <code>[PlayerData] Loaded &lt;your name&gt; (coins = 0)</code>, and the player list shows <code>Coins 0</code>.</li>
+          <li>Add the <code>CoinPickup</code> part and the touch code: touching it raises Coins to 25 and prints the pickup message; standing on it does not keep adding coins.</li>
+          <li>Stop the test and press Play again: Coins comes back as 25, loaded from the datastore.</li>
+          <li>Start a <em>Local Server</em> test with 2 players: each player has their own Coins value and their own inventory.</li>
+          <li>Earn coins, wait through one autosave (about 2 minutes), then leave normally and rejoin: the coins are still there.</li>
+          <li>With players inside a Local Server, press Stop to shut the server down: Output logs the saves from <code>BindToClose</code>, and rejoining restores the data.</li>
+          <li>Add a new field to <code>DEFAULT_DATA</code> (for example <code>level = 1</code>) and play again with an existing save: the new field appears without errors.</li>
+          <li>The Output window shows no red errors, and no <code>[PlayerData]</code> warnings during a normal session.</li>
+          <li>Before launch: the script uses a production datastore name, and any test pickup code has been removed.</li>
+        </ul>
+
+        <div class="callout callout-tip">
+          <p><strong>Related reading:</strong> the <a href="proximityprompt-guide.html">ProximityPrompt tutorial</a> shows how to build the kind of server-side interaction that would call <code>addCoins</code> — for example a reward chest or a daily-reward terminal.</p>
+        </div>
+      </div>
+
+      <footer class="post-footer">
+        <nav class="post-nav" aria-label="More guides">
+          <a href="tweenservice-door-elevator.html">
+            <span class="post-nav-label">&larr; Previous guide</span>
+            <span class="post-nav-title">Roblox TweenService Tutorial: Smooth Sliding Doors &amp; Elevators in Luau</span>
+          </a>
+          <a href="../index.html">
+            <span class="post-nav-label">All guides &rarr;</span>
+            <span class="post-nav-title">LuauNotes home</span>
+          </a>
+        </nav>
+
+        <aside class="related" aria-label="Related guides">
+          <h2>Related guides</h2>
+          <ul>
+            <li><a href="proximityprompt-guide.html">Roblox ProximityPrompt Tutorial: Interactive Doors, NPCs &amp; Hold-to-Interact</a></li>
+            <li><a href="tweenservice-door-elevator.html">Roblox TweenService Tutorial: Smooth Sliding Doors &amp; Elevators in Luau</a></li>
+            <li><a href="../about.html">How LuauNotes guides are verified</a></li>
+          </ul>
+        </aside>
+
+        <p class="post-note">Found a mistake or something that no longer matches Roblox Studio? Please report it on the <a href="../contact.html">Contact page</a> — corrections are welcome.</p>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html" aria-label="LuauNotes home">
+            <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#2b59ff"/>
+              <path d="M8.5 10.5 14 16l-5.5 5.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16.5 21.5h7" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">Luau<span>Notes</span></span>
+          </a>
+          <p>Practical Roblox Luau scripting guides and copy-paste patterns, written for developers who want to ship working features today.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li><a href="../privacy.html">Privacy Policy</a></li>
+          <li><a href="../rss.xml">RSS</a></li>
+          <li><a href="../sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+      <p class="footer-legal">© 2027 LuauNotes. LuauNotes is an independent, fan-made educational resource and is not affiliated with, endorsed by, or sponsored by Roblox Corporation. Roblox, Roblox Studio, and Luau are trademarks or registered trademarks of Roblox Corporation.</p>
+    </div>
+  </footer>
+</body>
+</html>

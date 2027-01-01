@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — LuauNotes</title>
+  <meta name="description" content="About LuauNotes: practical Roblox Luau scripting guides with complete copy-paste scripts, common pitfalls, and test checklists — and how each guide is verified.">
+  <meta name="author" content="LuauNotes">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://spryu74-a11y.github.io/about.html">
+  <meta name="theme-color" content="#2b59ff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LuauNotes">
+  <meta property="og:title" content="About — LuauNotes">
+  <meta property="og:description" content="Practical Roblox Luau scripting guides with complete copy-paste scripts, common pitfalls, and test checklists.">
+  <meta property="og:url" content="https://spryu74-a11y.github.io/about.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="alternate" type="application/rss+xml" title="LuauNotes RSS feed" href="rss.xml">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="LuauNotes home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#2b59ff"/>
+          <path d="M8.5 10.5 14 16l-5.5 5.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16.5 21.5h7" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Luau<span>Notes</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="rss.xml">RSS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <article class="page">
+      <header class="page-header">
+        <p class="eyebrow">About</p>
+        <h1>About LuauNotes</h1>
+        <p class="lede">LuauNotes is a small, independent blog about scripting in Roblox with Luau. Each guide takes one engine feature, builds something you can actually use, and explains the details that trip people up.</p>
+      </header>
+
+      <div class="page-body">
+        <section class="card">
+          <h2>Why this site exists</h2>
+          <p>Roblox's documentation tells you what every class and property does, but it rarely hands you a finished, working feature. LuauNotes fills that gap: short, focused tutorials that go from a blank Studio place to a working interactive door, a smooth elevator, or a save system that survives players leaving the server.</p>
+          <p>The goal is simple: <strong>you should be able to copy a script, follow the setup steps, and see it work — today.</strong></p>
+        </section>
+
+        <h2>What every guide includes</h2>
+        <ul>
+          <li><strong>A complete script.</strong> No half-snippets and no "fill in the rest yourself". Each code block has a Copy button and states exactly where the script goes in the Explorer (for example, <code>ServerScriptService</code> or <code>StarterPlayerScripts</code>).</li>
+          <li><strong>Step-by-step Studio setup.</strong> The parts, models, and properties you need to create, with the names the script expects.</li>
+          <li><strong>A short explanation of how it works.</strong> Enough theory to adapt the pattern to your own game — not a computer science lecture.</li>
+          <li><strong>Common pitfalls.</strong> The mistakes that actually break things: client versus server confusion, missing <code>pcall</code>, unanchored parts, and prompts that never appear.</li>
+          <li><strong>A test checklist.</strong> Exactly what to try in Studio before you publish.</li>
+        </ul>
+
+        <h2>Content principles</h2>
+        <ol>
+          <li><strong>Working code first.</strong> Every script is written to run as-is in Roblox Studio with the hierarchy described in the guide. We avoid placeholder functions that silently do nothing.</li>
+          <li><strong>One topic per guide.</strong> A guide about ProximityPrompt stays about ProximityPrompt. Related techniques are linked, not crammed in.</li>
+          <li><strong>Explain the "why", not just the "how".</strong> Server versus client authority, request limits, and anchoring are explained where they matter, because those are the details that decide whether a feature survives real players.</li>
+          <li><strong>No hype.</strong> No income promises, no "master Roblox in one hour". Just the technique, the code, and the caveats.</li>
+          <li><strong>Security-minded.</strong> We never publish cheats, exploit scripts, or methods for bypassing Roblox systems, and we never ask for account credentials.</li>
+        </ol>
+
+        <h2>Accuracy and verification</h2>
+        <p>Luau and the Roblox engine change over time, so here is how guides are checked before publishing:</p>
+        <ul>
+          <li><strong>API reference check.</strong> Class names, property names, method signatures, and event behaviour are checked against the official <a href="https://create.roblox.com/docs/reference/engine" rel="noopener">Roblox Creator Documentation</a> before a guide is published.</li>
+          <li><strong>Studio walkthrough.</strong> Every step of the test checklist is performed in Roblox Studio with the hierarchy the guide describes, including a multi-player local server test where the feature involves more than one player.</li>
+          <li><strong>Version note.</strong> Each guide shows its publish date. If Roblox changes an API after that date, the guide is updated and the date is revised.</li>
+        </ul>
+        <div class="callout callout-note">
+          <p><strong>Found something out of date?</strong> Roblox updates the engine frequently. If a script in a guide no longer matches current behaviour in Studio, please tell us on the <a href="contact.html">Contact</a> page — corrections are genuinely welcome.</p>
+        </div>
+
+        <h2>How to use the guides</h2>
+        <ol>
+          <li>Read the "What you need" setup section and build the objects in Studio exactly as named.</li>
+          <li>Copy the script into the location the guide specifies (a <code>Script</code> for server work, a <code>LocalScript</code> for client UI).</li>
+          <li>Press Play in Studio and follow the test checklist.</li>
+          <li>Adapt the constants at the top of each script (speeds, distances, hold durations) to your own game.</li>
+        </ol>
+
+        <h2>Independence</h2>
+        <p>LuauNotes is an independent, fan-made educational resource. It is not affiliated with, endorsed by, or sponsored by Roblox Corporation. Roblox, Roblox Studio, and Luau are trademarks or registered trademarks of Roblox Corporation. All code examples are provided for use in your own Roblox experiences.</p>
+
+        <p>Questions, corrections, or topic requests? Head to the <a href="contact.html">Contact page</a>.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="LuauNotes home">
+            <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#2b59ff"/>
+              <path d="M8.5 10.5 14 16l-5.5 5.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16.5 21.5h7" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">Luau<span>Notes</span></span>
+          </a>
+          <p>Practical Roblox Luau scripting guides and copy-paste patterns, written for developers who want to ship working features today.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="rss.xml">RSS</a></li>
+          <li><a href="sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+      <p class="footer-legal">© 2027 LuauNotes. LuauNotes is an independent, fan-made educational resource and is not affiliated with, endorsed by, or sponsored by Roblox Corporation. Roblox, Roblox Studio, and Luau are trademarks or registered trademarks of Roblox Corporation.</p>
+    </div>
+  </footer>
+</body>
+</html>
