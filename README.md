@@ -14,6 +14,8 @@ LuauNotes is a plain static blog — HTML, CSS and a small JavaScript file, with
 index.html                              Home: latest guides, category filter, site intro
 about.html                              Purpose, content principles, accuracy & verification
 store.html                              Store: optional paid kits (Gumroad links)
+robux-calculator.html                   Free tool: Roblox Fee & DevEx Calculator (no external store links)
+robux-calculator.js                     Calculator math and UI logic (no dependencies)
 contact.html                            Error reports and topic requests (email only)
 privacy.html                            Privacy policy (including future Google AdSense/cookie notice)
 style.css                               Shared styles (responsive, system fonts, code blocks)
@@ -24,7 +26,7 @@ assets/movement-kit-cover.png           Cover image for the Roblox Movement & Da
 assets/obby-kit-cover.png               Cover image for the Roblox Pro Obby, Checkpoint & Monetization Kit ($11)
 favicon.svg                             Site icon
 robots.txt                              Allow all + sitemap URL
-sitemap.xml                             All public URLs (lastmod 2027-01-01)
+sitemap.xml                             All public URLs (lastmod 2027-01-02)
 rss.xml                                 RSS 2.0 feed (initial three guides)
 .nojekyll                               Skip Jekyll build
 posts/proximityprompt-guide.html        Roblox ProximityPrompt Tutorial

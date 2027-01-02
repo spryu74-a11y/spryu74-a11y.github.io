@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roblox Fee &amp; DevEx Calculator — Robux to USD | LuauNotes</title>
+  <meta name="description" content="Free Roblox Fee &amp; DevEx calculator: see the Robux you keep after the 30% marketplace fee and convert Earned Robux to USD at current DevEx rates.">
+  <meta name="author" content="LuauNotes">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="b8i2QbMKuT034I5fcgc0WToTLEs549dTd3IO2Thc5qk" />
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QSD43N48N1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QSD43N48N1');
+  </script>
+  <link rel="canonical" href="https://spryu74-a11y.github.io/robux-calculator.html">
+  <meta name="theme-color" content="#2b59ff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LuauNotes">
+  <meta property="og:title" content="Roblox Fee &amp; DevEx Calculator — Robux to USD">
+  <meta property="og:description" content="See how many Robux you keep after Roblox's 30% marketplace fee and what your Earned Robux are worth in USD at the current DevEx exchange rates.">
+  <meta property="og:url" content="https://spryu74-a11y.github.io/robux-calculator.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Roblox Fee &amp; DevEx Calculator — Robux to USD">
+  <meta name="twitter:description" content="Free calculator for Roblox marketplace fees and DevEx payouts: 70% vs 30% shares, $0.0038 / $0.0054 / $0.0035 rates, and the 30,000 Robux minimum.">
+
+  <link rel="alternate" type="application/rss+xml" title="LuauNotes RSS feed" href="rss.xml">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Robux Fee & DevEx Calculator — page-scoped styles built on the site's CSS variables */
+    .calc {
+      margin: 0 0 30px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    }
+    .calc-controls {
+      display: grid;
+      gap: 18px;
+      align-content: start;
+      padding: 24px;
+      border-right: 1px solid var(--border);
+    }
+    .calc-results {
+      padding: 24px;
+      background: var(--surface-2);
+    }
+    .calc-field { display: grid; gap: 7px; }
+    .calc-label {
+      font-size: 0.86rem;
+      font-weight: 750;
+      letter-spacing: 0.01em;
+      color: var(--text);
+    }
+    .calc-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      padding: 5px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+    .calc-seg button {
+      appearance: none;
+      border: 0;
+      padding: 9px 8px;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+    .calc-seg button:hover { color: var(--text); }
+    .calc-seg button[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.14);
+    }
+    .calc-input-wrap { position: relative; }
+    .calc-prefix {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .calc-input {
+      width: 100%;
+      padding: 12px 14px 12px 50px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 11px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 1.22rem;
+      font-weight: 750;
+      line-height: 1.3;
+      appearance: textfield;
+      -moz-appearance: textfield;
+    }
+    .calc-input::-webkit-outer-spin-button,
+    .calc-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .calc-input:focus,
+    .calc-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .calc-select {
+      width: 100%;
+      padding: 11px 36px 11px 13px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 11px;
+      background-color: var(--surface);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%235e6a7d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 13px center;
+      background-size: 12px 8px;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.4;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .calc-hint {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .calc-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .calc-preset {
+      padding: 4px 11px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text-soft);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .calc-preset:hover { border-color: var(--accent); color: var(--accent-dark); }
+    .calc-preset.is-active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
+    .calc-seg button:focus-visible,
+    .calc-preset:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .calc-result-head {
+      padding-bottom: 14px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed var(--border-strong);
+    }
+    .calc-result-label {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .calc-result-value {
+      margin: 4px 0 2px;
+      font-size: clamp(2rem, 5vw, 2.5rem);
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-result-value .unit {
+      margin-left: 2px;
+      font-size: 0.5em;
+      font-weight: 800;
+      letter-spacing: 0;
+      color: var(--muted);
+    }
+    .calc-result-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .calc-breakdown { margin: 0 0 14px; }
+    .calc-breakdown div {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .calc-breakdown div:last-child { border-bottom: 0; }
+    .calc-breakdown dt { color: var(--text-soft); }
+    .calc-breakdown dd {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-breakdown div.is-strong dd { color: var(--green); }
+    .calc-devex {
+      padding: 13px 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .calc-devex.is-eligible {
+      border-color: #b3dfc6;
+      background: var(--green-soft);
+    }
+    .calc-devex p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text-soft);
+    }
+    .calc-progress {
+      height: 9px;
+      margin: 10px 0 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .calc-devex.is-eligible .calc-progress { background: rgba(13, 122, 70, 0.18); }
+    .calc-progress span {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.18s ease;
+    }
+    .calc-devex.is-eligible .calc-progress span { background: var(--green); }
+    .calc-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 650;
+      color: var(--muted);
+    }
+    .calc-footnote {
+      margin: 12px 0 0;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .calc-noscript {
+      margin: 0 0 22px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--amber);
+      border-radius: 10px;
+      background: var(--amber-soft);
+      font-size: 0.95rem;
+    }
+    .calc-noscript p { margin: 0; }
+    @media (max-width: 760px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .calc-controls { border-right: 0; border-bottom: 1px solid var(--border); padding: 20px 18px; }
+      .calc-results { padding: 20px 18px; }
+    }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="script.js" defer></script>
+  <script src="robux-calculator.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://spryu74-a11y.github.io/robux-calculator.html#webapp",
+        "name": "Roblox Fee & DevEx Calculator",
+        "url": "https://spryu74-a11y.github.io/robux-calculator.html",
+        "description": "Free calculator for Roblox marketplace fees and DevEx payouts: see the Robux you keep after the 30% fee, convert Earned Robux to USD at the current DevEx rate, and find the price to charge for a target payout.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Roblox marketplace fee breakdown (70% creator share, 30% fee)",
+          "UGC avatar item creator commission (30% Marketplace, 70% in your own game)",
+          "DevEx Robux to USD converter at $0.0038, $0.0054 and $0.0035",
+          "Progress toward the 30,000 Earned Robux DevEx minimum",
+          "Reverse pricing: price to charge for a target Robux payout"
+        ],
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "name": "LuauNotes",
+          "url": "https://spryu74-a11y.github.io/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://spryu74-a11y.github.io/robux-calculator.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does Roblox take from a Game Pass or Developer Product sale?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Roblox keeps 30% of the Robux a player spends as its marketplace fee, and the creator receives the other 70%. A 100 Robux Game Pass pays you 70 Robux, and a 1,000 Robux Developer Product pays you 700 Robux. That 70% is credited to your Earned Robux balance, which you can later convert to USD through DevEx."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the DevEx exchange rate for Robux?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The standard DevEx rate is $0.0038 per Earned Robux, or $114.00 for 30,000 Robux. Eligible in-experience spending by age-verified U.S. players aged 18 or older can earn a higher rate of $0.0054 per Robux, or $162.00 for 30,000 Robux. Earned Robux from before September 5, 2025 still cash out at the legacy rate of $0.0035 per Robux."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much is 30,000 Robux in USD?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At the standard rate of $0.0038, 30,000 Earned Robux is $114.00. At the US 18+ eligible rate of $0.0054 it is $162.00, and at the legacy rate of $0.0035 it is $105.00. 30,000 Earned Robux is also the minimum balance required before you can submit a DevEx cash-out request."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the minimum amount of Robux needed to cash out on DevEx?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You need at least 30,000 Earned Robux in your account to cash out. Only Earned Robux from sales count toward the minimum; purchased Robux, subscription grants, and traded Robux do not. DevEx also requires meeting Roblox's other eligibility rules, such as being at least 13 years old, having a verified email address, a DevEx portal account, and a W-9 or W-8 tax form on file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I calculate the Robux price needed to receive a specific amount after fees?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Divide the amount you want to receive by your share and round up to the next whole Robux. At the 70% share, charge ceil(target divided by 0.70): to receive 1,000 Robux, charge 1,429 Robux. At the 30% creator commission for UGC avatar items sold on the Marketplace, charge ceil(target divided by 0.30): to receive 1,000 Robux, charge 3,334 Robux. The calculator above does this rounding for you in Target → Price mode."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://spryu74-a11y.github.io/robux-calculator.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://spryu74-a11y.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Roblox Fee & DevEx Calculator",
+            "item": "https://spryu74-a11y.github.io/robux-calculator.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="LuauNotes home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#2b59ff"/>
+          <path d="M8.5 10.5 14 16l-5.5 5.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16.5 21.5h7" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Luau<span>Notes</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="rss.xml">RSS</a>
+        <a href="robux-calculator.html" aria-current="page">Calculator</a>
+        <a href="store.html">Store</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <article class="page">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Robux Fee &amp; DevEx Calculator</span>
+      </nav>
+
+      <header class="page-header">
+        <p class="eyebrow">Free tool · Roblox monetization</p>
+        <h1>Roblox Fee &amp; DevEx Calculator</h1>
+        <p class="lede">Work out exactly how many Robux you keep after Roblox's marketplace fee — and what those Robux are worth in USD at the current DevEx exchange rate. Switch to reverse mode to find the price to charge for a target payout.</p>
+      </header>
+
+      <noscript>
+        <div class="calc-noscript">
+          <p><strong>This calculator needs JavaScript.</strong> The tables and formulas further down the page work without it: 70% creator share on Game Passes and Developer Products, $0.0038 per Earned Robux at the standard DevEx rate, and a 30,000 Robux cash-out minimum.</p>
+        </div>
+      </noscript>
+
+      <section class="calc" id="calculator" aria-label="Robux fee and DevEx calculator">
+        <div class="calc-grid">
+          <div class="calc-controls">
+            <div class="calc-field">
+              <span class="calc-label" id="calc-mode-label">Calculation mode</span>
+              <div class="calc-seg" role="group" aria-labelledby="calc-mode-label">
+                <button type="button" class="is-active" data-mode="forward" aria-pressed="true">Price → Payout</button>
+                <button type="button" data-mode="reverse" aria-pressed="false">Target → Price</button>
+              </div>
+            </div>
+
+            <div class="calc-field">
+              <label class="calc-label" for="calc-amount" id="calc-amount-label">Sale price (Robux)</label>
+              <div class="calc-input-wrap">
+                <span class="calc-prefix" aria-hidden="true">R$</span>
+                <input class="calc-input" id="calc-amount" name="calc-amount" type="number" inputmode="decimal" min="0" step="any" value="1000" autocomplete="off" aria-describedby="calc-amount-hint">
+              </div>
+              <p class="calc-hint" id="calc-amount-hint">The Robux a player spends on your Game Pass, Developer Product or item.</p>
+              <div class="calc-presets" role="group" aria-label="Quick Robux amounts">
+                <button type="button" class="calc-preset" data-preset="100">100</button>
+                <button type="button" class="calc-preset" data-preset="500">500</button>
+                <button type="button" class="calc-preset is-active" data-preset="1000">1,000</button>
+                <button type="button" class="calc-preset" data-preset="5000">5,000</button>
+                <button type="button" class="calc-preset" data-preset="10000">10,000</button>
+                <button type="button" class="calc-preset" data-preset="30000">30,000</button>
+              </div>
+            </div>
+
+            <div class="calc-field">
+              <label class="calc-label" for="calc-share">What are you selling?</label>
+              <select class="calc-select" id="calc-share" name="calc-share">
+                <option value="experience" selected>Game Pass, Developer Product or UGC in your own game — keep 70%</option>
+                <option value="ugcMarketplace">UGC Avatar Item on the Marketplace — creator keeps 30%</option>
+              </select>
+            </div>
+
+            <div class="calc-field">
+              <label class="calc-label" for="calc-rate">DevEx exchange rate</label>
+              <select class="calc-select" id="calc-rate" name="calc-rate">
+                <option value="standard" selected>Standard — $0.0038 per Robux (current, Sep 2025+)</option>
+                <option value="us18">US 18+ eligible — $0.0054 per Robux (Jun 2026+)</option>
+                <option value="legacy">Legacy — $0.0035 per Robux (pre-Sep 2025 balance)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-results">
+            <div class="calc-result-head" aria-live="polite">
+              <p class="calc-result-label" id="calc-result-label">You receive</p>
+              <p class="calc-result-value"><span id="calc-result-number">700</span> <span class="unit">R$</span></p>
+              <p class="calc-result-sub" id="calc-result-sub">after Roblox’s 30% marketplace fee on 1,000 R$</p>
+            </div>
+
+            <dl class="calc-breakdown">
+              <div>
+                <dt id="row-price-label">Player pays (sale price)</dt>
+                <dd id="row-price">1,000 R$</dd>
+              </div>
+              <div>
+                <dt id="row-fee-label">Roblox marketplace fee (30%)</dt>
+                <dd id="row-fee">−300 R$</dd>
+              </div>
+              <div class="is-strong">
+                <dt id="row-net-label">You receive (70%)</dt>
+                <dd id="row-net">700 R$</dd>
+              </div>
+              <div>
+                <dt id="row-usd-label">DevEx value at Standard ($0.0038/R$)</dt>
+                <dd id="row-usd">$2.66</dd>
+              </div>
+            </dl>
+
+            <div class="calc-devex" id="calc-devex">
+              <p id="calc-devex-status">You need 29,300 more Earned Robux to reach the 30,000 R$ DevEx minimum.</p>
+              <div class="calc-progress" id="calc-progress" role="progressbar" aria-label="Progress toward the 30,000 R$ DevEx minimum" aria-valuemin="0" aria-valuemax="30000" aria-valuenow="700"><span id="calc-progress-fill" style="width: 2.33%"></span></div>
+              <div class="calc-progress-meta">
+                <span id="calc-progress-pct">2.3% of 30,000 R$</span>
+                <span id="calc-progress-amount">700 / 30,000 R$</span>
+              </div>
+            </div>
+
+            <p class="calc-footnote">Roblox prices are whole Robux. The exact percentage share is shown, so some amounts include a decimal.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="page-body">
+        <p>This free calculator answers two questions Roblox creators ask every week: <strong>how many Robux do I actually keep after Roblox's 30% marketplace fee</strong>, and <strong>how much is that in real money through DevEx</strong>? Enter a price above to see the full breakdown, or switch to <em>Target → Price</em> to find the price to charge for the payout you want.</p>
+
+        <div class="callout callout-note">
+          <p><strong>Rates checked on January 2, 2027.</strong> Figures come from Roblox's official DevEx and monetization documentation. Roblox can change fees or exchange rates at any time, so confirm the current numbers on the <a href="https://create.roblox.com/docs/production/monetization/developer-exchange" rel="noopener">Roblox DevEx documentation</a> before making a business decision.</p>
+        </div>
+
+        <h2 id="fees">How Roblox marketplace fees work</h2>
+        <p>When a player buys something from you with Robux, Roblox keeps part of the sale as a marketplace fee. What you keep is credited to your <strong>Earned Robux</strong> balance, and only Earned Robux can be cashed out through DevEx.</p>
+        <ul>
+          <li><strong>Game Passes and Developer Products: you keep 70%.</strong> Roblox takes a 30% marketplace fee on every in-experience purchase. A 100 R$ Game Pass pays you 70 R$; a 1,000 R$ Developer Product pays you 700 R$.</li>
+          <li><strong>UGC avatar items sold on the Marketplace: 30% creator commission at the base rate.</strong> When a player buys your avatar item from the Marketplace, the creator receives 30% of the sale, the seller or affiliate receives 40%, and Roblox keeps 30%. Roblox also applies a progressive revenue share to Marketplace avatar item purchases: the creator's share rises above 30% as the item's price climbs above its asset type's price floor.</li>
+          <li><strong>UGC avatar items sold in a game you own: 70%.</strong> You earn 30% as the creator plus 40% as the seller (the game owner), which comes to the same 70% creator share as a Game Pass. If another developer's game sells your item through the Avatar Inspect Menu, that game owner receives the 40% seller portion instead of you.</li>
+        </ul>
+
+        <h2 id="devex">DevEx exchange rates: how much is Robux worth?</h2>
+        <p>Developer Exchange (DevEx) converts Earned Robux into USD. Three rates are in effect, depending on when the Robux was earned and where the spending came from:</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Rate</th>
+                <th>Applies to</th>
+                <th>Per 1 R$</th>
+                <th>30,000 R$</th>
+                <th>100,000 R$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Standard (current)</strong></td>
+                <td>Earned Robux earned on or after September 5, 2025 (10 a.m. PT)</td>
+                <td>$0.0038</td>
+                <td>$114.00</td>
+                <td>$380.00</td>
+              </tr>
+              <tr>
+                <td><strong>US 18+ eligible</strong></td>
+                <td>Eligible in-experience spending (developer products, passes, subscriptions, private servers) by age-verified U.S. players aged 18 or older, effective June 8, 2026</td>
+                <td>$0.0054</td>
+                <td>$162.00</td>
+                <td>$540.00</td>
+              </tr>
+              <tr>
+                <td><strong>Legacy</strong></td>
+                <td>Earned Robux balances from before September 5, 2025 (10 a.m. PT)</td>
+                <td>$0.0035</td>
+                <td>$105.00</td>
+                <td>$350.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The standard rate is the one most creators use: <strong>30,000 Earned Robux = $114.00 USD</strong>. The higher US 18+ rate applies only to eligible in-game spending by age-verified U.S. players who are 18 or older, so it is not a blanket rate for every Robux you earn. If you still hold a balance earned before September 5, 2025, those Robux cash out at the legacy rate first.</p>
+
+        <div class="callout callout-warning">
+          <p><strong>DevEx minimum: 30,000 Earned Robux.</strong> You cannot cash out until your Earned Robux balance reaches 30,000. DevEx also requires meeting Roblox's other eligibility rules, including being at least 13 years old, a verified email address, a DevEx portal account, and a W-9 or W-8 tax form on file. Purchased Robux, subscription grants, and traded Robux do not count as Earned Robux.</p>
+        </div>
+
+        <h2 id="reverse">Reverse pricing cheat sheet: price to charge for a target payout</h2>
+        <p>Copy-paste prices for common targets. "70% share" covers Game Passes, Developer Products, and UGC sold in your own game; "30% share" is the base creator commission for UGC avatar items sold on the Marketplace. Prices are rounded <strong>up</strong> to the next whole Robux so you never come up short.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Target (Earned R$)</th>
+                <th>Price @ 70% share</th>
+                <th>Price @ 30% share</th>
+                <th>DevEx @ $0.0038</th>
+                <th>DevEx @ $0.0054</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>100 R$</td><td>143 R$</td><td>334 R$</td><td>$0.38</td><td>$0.54</td></tr>
+              <tr><td>250 R$</td><td>358 R$</td><td>834 R$</td><td>$0.95</td><td>$1.35</td></tr>
+              <tr><td>500 R$</td><td>715 R$</td><td>1,667 R$</td><td>$1.90</td><td>$2.70</td></tr>
+              <tr><td>1,000 R$</td><td>1,429 R$</td><td>3,334 R$</td><td>$3.80</td><td>$5.40</td></tr>
+              <tr><td>5,000 R$</td><td>7,143 R$</td><td>16,667 R$</td><td>$19.00</td><td>$27.00</td></tr>
+              <tr><td>10,000 R$</td><td>14,286 R$</td><td>33,334 R$</td><td>$38.00</td><td>$54.00</td></tr>
+              <tr><td>30,000 R$ (DevEx minimum)</td><td>42,858 R$</td><td>100,000 R$</td><td>$114.00</td><td>$162.00</td></tr>
+              <tr><td>100,000 R$</td><td>142,858 R$</td><td>333,334 R$</td><td>$380.00</td><td>$540.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The formula is simple: <code>price = ceil(target / share)</code>. To receive 1,000 R$ at the 70% share, charge <code>ceil(1000 / 0.70) = 1,429 R$</code>. At the 30% UGC Marketplace share, charge <code>ceil(1000 / 0.30) = 3,334 R$</code>. Reaching the 30,000 R$ DevEx minimum takes 42,858 R$ in sales at the 70% share, or 100,000 R$ at the 30% UGC Marketplace share.</p>
+
+        <h2 id="how-to-use">How to use the calculator</h2>
+        <ol>
+          <li><strong>Pick a mode.</strong> <em>Price → Payout</em> shows what you keep from a price you have in mind. <em>Target → Price</em> shows the price to charge for a payout you want.</li>
+          <li><strong>Choose what you are selling.</strong> Game Passes, Developer Products, and UGC sold in your own game pay 70%. UGC avatar items sold on the Marketplace pay a 30% base creator commission.</li>
+          <li><strong>Choose the DevEx rate.</strong> Standard ($0.0038) is the default. Select US 18+ only if your Robux come from eligible spending by age-verified U.S. adults, or Legacy for balances earned before September 5, 2025.</li>
+          <li><strong>Read the results.</strong> The breakdown shows the Roblox fee, your Earned Robux, the USD value at DevEx, and a progress bar toward the 30,000 R$ cash-out minimum.</li>
+        </ol>
+
+        <h2 id="faq">Frequently asked questions</h2>
+
+        <h3>How much does Roblox take from a Game Pass or Developer Product sale?</h3>
+        <p>Roblox keeps 30% of the Robux a player spends as its marketplace fee, and the creator receives the other 70%. A 100 Robux Game Pass pays you 70 Robux, and a 1,000 Robux Developer Product pays you 700 Robux. That 70% is credited to your Earned Robux balance, which you can later convert to USD through DevEx.</p>
+
+        <h3>What is the DevEx exchange rate for Robux?</h3>
+        <p>The standard DevEx rate is $0.0038 per Earned Robux, or $114.00 for 30,000 Robux. Eligible in-experience spending by age-verified U.S. players aged 18 or older can earn a higher rate of $0.0054 per Robux, or $162.00 for 30,000 Robux. Earned Robux from before September 5, 2025 still cash out at the legacy rate of $0.0035 per Robux.</p>
+
+        <h3>How much is 30,000 Robux in USD?</h3>
+        <p>At the standard rate of $0.0038, 30,000 Earned Robux is $114.00. At the US 18+ eligible rate of $0.0054 it is $162.00, and at the legacy rate of $0.0035 it is $105.00. 30,000 Earned Robux is also the minimum balance required before you can submit a DevEx cash-out request.</p>
+
+        <h3>What is the minimum amount of Robux needed to cash out on DevEx?</h3>
+        <p>You need at least 30,000 Earned Robux in your account to cash out. Only Earned Robux from sales count toward the minimum; purchased Robux, subscription grants, and traded Robux do not. DevEx also requires meeting Roblox's other eligibility rules, such as being at least 13 years old, having a verified email address, a DevEx portal account, and a W-9 or W-8 tax form on file.</p>
+
+        <h3>How do I calculate the Robux price needed to receive a specific amount after fees?</h3>
+        <p>Divide the amount you want to receive by your share and round up to the next whole Robux. At the 70% share, charge ceil(target divided by 0.70): to receive 1,000 Robux, charge 1,429 Robux. At the 30% creator commission for UGC avatar items sold on the Marketplace, charge ceil(target divided by 0.30): to receive 1,000 Robux, charge 3,334 Robux. The calculator above does this rounding for you in Target → Price mode.</p>
+
+        <h2 id="sources">Official Roblox sources</h2>
+        <p>All figures on this page were checked against Roblox's official documentation:</p>
+        <ul>
+          <li><a href="https://create.roblox.com/docs/production/monetization/developer-exchange" rel="noopener">Roblox Developer Exchange Program</a> — exchange rates, what counts as Earned Robux, and eligibility requirements.</li>
+          <li><a href="https://en.help.roblox.com/hc/en-us/articles/13061189551124-Developer-Exchange-Help-and-Information-Page" rel="noopener">DevEx Help and Information Page (Roblox Support)</a> — the $0.0038, $0.0054, and $0.0035 rates and the rules for cashing out old balances.</li>
+          <li><a href="https://create.roblox.com/docs/get-started/monetization" rel="noopener">How do I make money? (Roblox Creator Hub)</a> — the 70% creator share for in-experience purchases and the 30% / 40% split for UGC avatar items.</li>
+          <li><a href="https://create.roblox.com/docs/marketplace/marketplace-fees-and-commissions" rel="noopener">Marketplace fees and commissions</a> — creator commissions and the progressive revenue share for avatar items.</li>
+          <li><a href="https://create.roblox.com/docs/production/monetization/18-plus-devex-rate" rel="noopener">U.S. 18+ DevEx rate</a> — eligibility rules for the $0.0054 exchange rate.</li>
+        </ul>
+
+        <h2 id="next">Keep building</h2>
+        <p>Once Robux is coming in, the next job is keeping players around and protecting what they bought:</p>
+        <ul>
+          <li><a href="posts/datastoreservice-save-player-data.html">Roblox DataStoreService Guide: Safely Save Coins &amp; Inventory with pcall</a> — save the Coins, Gems, and inventory players purchase so progress survives rejoining.</li>
+          <li><a href="posts/proximityprompt-guide.html">Roblox ProximityPrompt Tutorial: Interactive Doors, NPCs &amp; Hold-to-Interact</a> — the interaction prompt behind most shop counters and reward chests.</li>
+          <li><a href="posts/proximityprompt-per-player-cooldown.html">Per-Player Cooldown for ProximityPrompt in Roblox</a> — stop one player from spamming a reward chest while everyone else still gets a turn.</li>
+          <li><a href="posts/tweenservice-door-elevator.html">Roblox TweenService Tutorial: Smooth Sliding Doors &amp; Elevators</a> — polish the moment a player unlocks a paid area or VIP door.</li>
+        </ul>
+        <p>Want a head start on the code? The <a href="store.html">LuauNotes Store</a> offers optional ready-to-paste kits built from the patterns in these guides. Every tutorial on the blog stays free.</p>
+
+        <p class="calc-footnote">LuauNotes is an independent, fan-made educational resource and is not affiliated with Roblox Corporation. This calculator is a planning tool and does not guarantee payouts; Roblox's official documentation and Developer Exchange Terms of Use are the final authority.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="LuauNotes home">
+            <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#2b59ff"/>
+              <path d="M8.5 10.5 14 16l-5.5 5.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16.5 21.5h7" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">Luau<span>Notes</span></span>
+          </a>
+          <p>Practical Roblox Luau scripting guides and copy-paste patterns, written for developers who want to ship working features today.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="store.html">Store</a></li>
+          <li><a href="robux-calculator.html">Calculator</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="rss.xml">RSS</a></li>
+          <li><a href="sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+      <p class="footer-legal">© 2027 LuauNotes. LuauNotes is an independent, fan-made educational resource and is not affiliated with, endorsed by, or sponsored by Roblox Corporation. Roblox, Roblox Studio, and Luau are trademarks or registered trademarks of Roblox Corporation.</p>
+    </div>
+  </footer>
+</body>
+</html>
