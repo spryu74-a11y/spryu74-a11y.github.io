@@ -6,7 +6,15 @@
     <atom:link href="https://spryu74-a11y.github.io/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Practical Roblox Luau scripting guides and copy-paste patterns. Complete scripts, common pitfalls, and test checklists.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>How to Add a Per-Player Cooldown to ProximityPrompt in Roblox (Server-Validated)</title>
+      <link>https://spryu74-a11y.github.io/posts/proximityprompt-per-player-cooldown.html</link>
+      <guid isPermaLink="true">https://spryu74-a11y.github.io/posts/proximityprompt-per-player-cooldown.html</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+      <category>Interaction</category>
+      <description>Fix prompt.Enabled = false hiding a ProximityPrompt for every player: a server-validated, per-player cooldown table built on os.clock(), with PlayerRemoving cleanup, distance and state checks, and a client-side countdown that hides the prompt on one screen only.</description>
+    </item>
     <item>
       <title>Roblox ProximityPrompt Tutorial: Interactive Doors, NPCs &amp; Hold-to-Interact</title>
       <link>https://spryu74-a11y.github.io/posts/proximityprompt-guide.html</link>
